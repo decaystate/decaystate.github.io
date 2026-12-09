@@ -171,7 +171,7 @@
     ? fmt(r.date, { month: "short", day: "numeric", year: "numeric" })
     : "Out " + fmt(r.date, { month: "long", day: "numeric" });
   const relHref = (r) => (isOut(r) && r.youtube ? ytHref(r) : listenHref(r));
-  const relLinks = (r) => `${ext(listenHref(r), isOut(r) ? "Listen" : "Follow", "tlink", "listen-" + slug(r.title))}${r.youtube ? ext(ytHref(r), "Watch video", "tlink", "watch-" + slug(r.title)) : ""}`;
+  const relLinks = (r) => `${ext(listenHref(r), isOut(r) ? "Listen" : "Follow", "tlink", "listen-" + slug(r.title))}${r.youtube ? ext(ytHref(r), "Watch video", "tlink", "watch-" + slug(r.title)) : ""}${!r.youtube && r.clip && isOut(r) ? `<button class="tlink" type="button" data-clip="${esc(r.title)}" data-track="clip-${slug(r.title)}">${esc(r.clip.label || "Watch clip")}</button>` : ""}`;
   const lead = S.releases.find((r) => r.featured) || S.releases[0];
   const rest = S.releases.filter((r) => r !== lead);
 
@@ -323,6 +323,15 @@
   document.addEventListener("click", (e) => {
     const f = e.target.closest("[data-flyer]");
     if (f) openModal(`<img class="flyerview" src="${esc(f.dataset.flyer)}" alt="Show flyer">`, "modal__card--flyer");
+    // short release clip: 9:16 on portrait screens (phones), 16:9 everywhere else
+    const c = e.target.closest("[data-clip]");
+    const r = c && S.releases.find((x) => x.title === c.dataset.clip);
+    if (r && r.clip) {
+      const tall = innerHeight > innerWidth && r.clip.tall;
+      openModal(`<video class="clipview" src="${esc(tall ? r.clip.tall : r.clip.wide)}" poster="${esc((tall ? r.clip.posterTall : r.clip.posterWide) || "")}" controls playsinline preload="auto" aria-label="${esc(r.title)} clip"></video>`,
+        "modal__card--clip" + (tall ? " is-tall" : ""));
+      card.querySelector("video").play?.().catch(() => {});
+    }
   });
 
   /* ---------- merch ---------- */

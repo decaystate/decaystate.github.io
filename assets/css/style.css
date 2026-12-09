@@ -508,3 +508,9 @@ html { background: linear-gradient(var(--veil), var(--veil)), url(../img/vines-d
 
 /* Free Sioux Falls drop-off, under the Bandcamp buttons */
 .pd__local { display: grid; gap: 14px; margin-top: 6px; padding-top: 18px; border-top: 1px solid rgba(236, 229, 219, .14); }
+
+/* Release clip pop-up (Apathy chorus): 16:9 on computers, 9:16 on phones */
+button.tlink { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0 0 1px; font-family: inherit; font-size: inherit; line-height: inherit; color: var(--bone); cursor: pointer; }
+.modal__card--clip { width: min(1040px, 100%); background: #000; overflow: hidden; }
+.modal__card--clip.is-tall { width: min(440px, 100%, calc((100dvh - 32px) * 9 / 16)); }
+.clipview { display: block; width: 100%; height: auto; max-height: calc(100dvh - 32px); background: #000; }

@@ -24,12 +24,16 @@ window.SITE = {
   },
 
   // Newest first. date = release date (YYYY-MM-DD, Central time).
-  // youtube = the video ID (the part after watch?v=). listen = a smart/pre-save link (optional,
+  // youtube = the video ID (the part after watch?v=). clip = a short video for releases without one.
+  // listen = a smart/pre-save link (optional,
   // otherwise Listen goes to the Spotify artist page). art = square cover in assets/img/.
   releases: [
     { title: "Apathy", note: "Single", date: "2026-12-08", featured: true,
       // art is Apple Music's copy of the cover; swap in assets/img/cover-apathy.jpg when we have the file.
-      art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/90/d3/5290d375-3edc-82f3-5a58-a72b497433d7/artwork.jpg/1000x1000bb.jpg", youtube: "", listen: "https://open.spotify.com/album/6ZK1rY63dA1BXs1bwtjKaF" },
+      art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/90/d3/5290d375-3edc-82f3-5a58-a72b497433d7/artwork.jpg/1000x1000bb.jpg", youtube: "", listen: "https://open.spotify.com/album/6ZK1rY63dA1BXs1bwtjKaF",
+      // clip: a short video played in a pop-up on the site. wide = 16:9 for computers, tall = 9:16 for phones.
+      clip: { label: "Watch clip", wide: "assets/video/apathy-chorus-16x9.mp4", tall: "assets/video/apathy-chorus-9x16.mp4",
+              posterWide: "assets/img/apathy-chorus-16x9.jpg", posterTall: "assets/img/apathy-chorus-9x16.jpg" } },
     { title: "Unethical", note: "A Faouzia cover", date: "2026-10-20",
       art: "assets/img/cover-unethical.jpg", youtube: "", listen: "https://open.spotify.com/album/4z0bm4hQK81RxLU7dVUUcc" },
     { title: "Bones", note: "Single", date: "2026-09-01",
