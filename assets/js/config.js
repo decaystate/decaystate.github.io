@@ -27,7 +27,10 @@ window.SITE = {
   // youtube = the video ID (the part after watch?v=). listen = a smart/pre-save link (optional,
   // otherwise Listen goes to the Spotify artist page). art = square cover in assets/img/.
   releases: [
-    { title: "Unethical", note: "A Faouzia cover", date: "2026-10-20", featured: true,
+    { title: "Apathy", note: "Single", date: "2026-12-08", featured: true,
+      // art is Apple Music's copy of the cover; swap in assets/img/cover-apathy.jpg when we have the file.
+      art: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/52/90/d3/5290d375-3edc-82f3-5a58-a72b497433d7/artwork.jpg/1000x1000bb.jpg", youtube: "", listen: "https://open.spotify.com/album/6ZK1rY63dA1BXs1bwtjKaF" },
+    { title: "Unethical", note: "A Faouzia cover", date: "2026-10-20",
       art: "assets/img/cover-unethical.jpg", youtube: "", listen: "https://open.spotify.com/album/4z0bm4hQK81RxLU7dVUUcc" },
     { title: "Bones", note: "Single", date: "2026-09-01",
       art: "assets/img/cover-bones.jpg", youtube: "JucNUIaQVwE", listen: "" },
